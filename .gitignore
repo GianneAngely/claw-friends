@@ -5,3 +5,6 @@ __pycache__/
 previews/
 .vercel
 .env*
+
+# itch.io page kit (built from the game, uploaded by hand)
+itch/
