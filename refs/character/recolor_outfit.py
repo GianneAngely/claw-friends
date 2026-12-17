@@ -1,12 +1,12 @@
 # Kyoko outfit color options: recolor ONLY the top and the shorts of the chosen base image.
 # The koala hood-cape, collar, gloves, hair, face and legs keep their exact original pixels.
-import sys
+import os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage
 
 BASE = "kyoko-base-flow.png"
-FONT = "/path/to/claw-friends/game/public/fonts/Fredoka.ttf"
+FONT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../game/public/fonts/Fredoka.ttf")
 OPTIONS = [  # (label, top color, shorts color)
     ("navy/abu", None, None),
     ("pink/putih", "#F7B6CF", "#F5F4F7"),

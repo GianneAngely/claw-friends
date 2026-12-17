@@ -1,11 +1,13 @@
 # Compare the flat front render with the reference by colour class; writes a mismatch map.
 # usage: python3 cmp_classes.py <front_flat.png> <out.png>
+import os
 import sys
 import numpy as np
 from PIL import Image
 from scipy import ndimage
 
-REF = "/path/to/claw-friends/refs/character/kyoko-base-flow.png"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REF = f"{ROOT}/refs/character/kyoko-base-flow.png"
 def classes(path):
     a = np.array(Image.open(path).convert("RGB")).astype(np.float32) / 255
     mx, mn = a.max(-1), a.min(-1); d = mx - mn

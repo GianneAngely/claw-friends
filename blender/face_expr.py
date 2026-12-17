@@ -1,13 +1,15 @@
 # Kyoko's expressions for the game, drawn over her reference face texture (kyoko_face.png from gen_geometry.py):
 # the drawn eyes / mouth are erased (transparent = the head's skin shows) and redrawn in the same ink style.
 # Output: game/assets/kyoko_face_<expr>.png  (idle = the reference face itself)
+import os
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage
 
-B = "/path/to/claw-friends/blender"
-OUT = "/path/to/claw-friends/game/assets"
-REF = "/path/to/claw-friends/refs/character/kyoko-base-flow.png"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+B = f"{ROOT}/blender"
+OUT = f"{ROOT}/game/assets"
+REF = f"{ROOT}/refs/character/kyoko-base-flow.png"
 X0, Y0, SC = 150, 170, 3          # FACE_BOX origin in the reference, texture scale
 INK, MOUTH, TONGUE = (22, 14, 18, 255), (150, 52, 62, 255), (235, 163, 158, 255)
 

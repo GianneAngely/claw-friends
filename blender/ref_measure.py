@@ -1,11 +1,13 @@
 # Measure the chosen Kyoko reference (front view) into per-row profiles for the Blender builder.
 # Output: blender/kyoko_ref.json (pixel coords of the reference) + blender/ref_debug.png
+import os
 import json
 import numpy as np
 from PIL import Image
 from scipy import ndimage
 
-REF = "/path/to/claw-friends/refs/character/kyoko-base-flow.png"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REF = f"{ROOT}/refs/character/kyoko-base-flow.png"
 rgb = np.array(Image.open(REF).convert("RGB")).astype(np.float32) / 255
 H, W, _ = rgb.shape
 
@@ -101,7 +103,7 @@ data = {
     "navy_rows": rows(biggest(navy), 400, 660, 4), "hair_rows": rows(hair, 140, 740, 4),
     "skin_rows_low": rows(skin & (np.arange(H)[:, None] > 660), 660, H, 4),
 }
-json.dump(data, open("/path/to/claw-friends/blender/kyoko_ref.json", "w"))
+json.dump(data, open(f"{ROOT}/blender/kyoko_ref.json", "w"))
 
 dbg = rgb * 0.35 + 0.65
 dbg[grey_light & fg] = [0.75, 0.75, 0.8]; dbg[grey_dark & fg] = [0.45, 0.45, 0.5]
@@ -111,6 +113,6 @@ for p in prof:
     for k in ("iL", "iR"):
         if p[k] is not None: img[p["y"], max(0, p[k] - 1):p[k] + 2] = [0, 255, 0]
     img[p["y"], p["L"]] = img[p["y"], p["R"]] = [255, 0, 0]
-Image.fromarray(img).save("/path/to/claw-friends/blender/ref_debug.png")
+Image.fromarray(img).save(f"{ROOT}/blender/ref_debug.png")
 print("top", top_y, "bot", bot_y, "ears", [(round(e["cx"]), round(e["cy"]), round(e["r"]), e["n"]) for e in ears])
 print("face", data["face_box"], "hair", data["hair_box"], "navy", data["navy_box"])

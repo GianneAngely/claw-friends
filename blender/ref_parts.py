@@ -5,8 +5,9 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 
-REF = "/path/to/claw-friends/refs/character/kyoko-base-flow.png"
-OUT = "/path/to/claw-friends/blender/parts"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REF = f"{ROOT}/refs/character/kyoko-base-flow.png"
+OUT = f"{ROOT}/blender/parts"
 os.makedirs(OUT, exist_ok=True)
 rgb = np.array(Image.open(REF).convert("RGB")).astype(np.float32) / 255
 H, W, _ = rgb.shape
@@ -66,7 +67,7 @@ def ell(cx, cy, rx, ry): return ((X - cx) / rx) ** 2 + ((Y - cy) / ry) ** 2 <= 1
 def rect(x0, y0, x1, y1): return (X >= x0) & (X <= x1) & (Y >= y0) & (Y <= y1)
 
 # shell opening (from kyoko_ref.json profile): pixels between the inner edges belong to the inside of the cape
-ref = json.load(open("/path/to/claw-friends/blender/kyoko_ref.json"))
+ref = json.load(open(f"{ROOT}/blender/kyoko_ref.json"))
 inside = np.zeros((H, W), bool)
 for p in ref["profile"]:
     if p["iL"] is not None and p["iR"] is not None and p["iR"] > p["iL"]:
@@ -121,5 +122,5 @@ for i, (name, m) in enumerate(parts.items()):
     info[name] = {"area": int(mm.sum()), "box": [int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())] if len(xs) else None}
     dbg[mm] = dbg[mm] * 0.35 + palette[i] * 0.65
 json.dump({"W": W, "H": H, "parts": info}, open(f"{OUT}/parts.json", "w"), indent=1)
-Image.fromarray((np.clip(dbg, 0, 1) * 255).astype(np.uint8)).save("/path/to/claw-friends/blender/parts_debug.png")
+Image.fromarray((np.clip(dbg, 0, 1) * 255).astype(np.uint8)).save(f"{ROOT}/blender/parts_debug.png")
 for k, v_ in info.items(): print(f"{k:12s} {v_}")

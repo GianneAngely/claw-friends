@@ -1,6 +1,7 @@
 # Build Kyoko's 3D geometry from the reference: 2D part masks are inflated into soft pillows placed at depths
 # that follow the head / torso / cape, the hood-cape is an egg shell with the measured front opening.
 # Output: blender/kyoko_geo.npz (+ face texture) for kyoko_blend.py.   Blender axes: X right, Y back, Z up.
+import os
 import json
 import numpy as np
 from PIL import Image
@@ -8,8 +9,9 @@ from scipy import ndimage
 from scipy.spatial import Delaunay
 from skimage import measure
 
-B = "/path/to/claw-friends/blender"
-REF = "/path/to/claw-friends/refs/character/kyoko-base-flow.png"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+B = f"{ROOT}/blender"
+REF = f"{ROOT}/refs/character/kyoko-base-flow.png"
 ref = json.load(open(f"{B}/kyoko_ref.json"))
 Hpx, Wpx = ref["H"], ref["W"]
 K = 0.005                 # units per reference pixel (character ~3.4 units tall)
@@ -285,7 +287,7 @@ hairish = ((hh_ >= 318) | (hh_ <= 10)) & (hs_ >= 0.3)
 src_ = np.where((hairish | line_aa)[..., None], hair_draw, HAIR_RGB)
 use_ = hair_region | (ndimage.binary_dilation(hair_region, iterations=4) & line_aa)
 htex = np.where(use_[..., None], src_, HAIR_RGB)
-Image.fromarray((np.clip(htex, 0, 1) * 255).astype(np.uint8)).resize((Wpx * 2, Hpx * 2), Image.LANCZOS).save("/path/to/claw-friends/game/assets/kyoko_hair.png", optimize=True)
+Image.fromarray((np.clip(htex, 0, 1) * 255).astype(np.uint8)).resize((Wpx * 2, Hpx * 2), Image.LANCZOS).save(f"{ROOT}/game/assets/kyoko_hair.png", optimize=True)
 
 # ------------------------------------------------------------------ mesh builders
 def mask_mesh(mask, grid=4, sigma=1.2, min_area=40):
