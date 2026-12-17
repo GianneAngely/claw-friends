@@ -6,7 +6,8 @@ from mathutils import Vector
 
 argv = sys.argv[sys.argv.index("--") + 1:]
 OUT, RDIR = argv[0], argv[1]
-B = "/path/to/claw-friends/blender"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+B = f"{ROOT}/blender"
 data = np.load(f"{B}/kyoko_geo.npz")
 parts = [json.loads(s) for s in data["parts"]]
 bones = json.loads(str(data["bones"]))
