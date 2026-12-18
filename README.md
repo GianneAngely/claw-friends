@@ -4,7 +4,7 @@ A **cozy 3D anime-style claw machine arcade** for the browser. Walk Kyoko around
 
 ![Claw Friends title screen](screenshot.png)
 
-**[▶ Play Claw Friends on itch.io](https://gianneangely.itch.io/claw-friends)**: free, right in your browser. Follow on itch to hear about updates!
+**[▶ Play Claw Friends on itch.io](https://gianneangely.itch.io/claw-friends)**: free, right in your browser, or as an app for Windows, macOS and Linux from the same page. Follow on itch to hear about updates!
 
 ![Gameplay: walking to a machine and dropping the claw](docs/gameplay.gif)
 
