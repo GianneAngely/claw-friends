@@ -8,3 +8,7 @@ previews/
 
 # itch.io page kit (built from the game, uploaded by hand)
 itch/
+
+# desktop app builds (desktop/build.mjs)
+release/
+desktop/node_modules/

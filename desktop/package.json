@@ -1,0 +1,16 @@
+{
+  "name": "claw-friends",
+  "productName": "Claw Friends",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Claw Friends: a cozy claw machine arcade.",
+  "author": "Gianne Angely",
+  "main": "main.cjs",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "@electron/asar": "3.4.1",
+    "resedit": "3.1.1"
+  }
+}

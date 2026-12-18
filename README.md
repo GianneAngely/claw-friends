@@ -105,9 +105,27 @@ Handy URL parameters while working on it:
 - `?hour=21` — try a time of day
 - `?test=flow` / `?test=claw` — scripted checks of the whole loop and of the claw
 
+## Desktop apps
+
+`desktop/` turns the built game into apps for macOS (universal), Windows (x64) and Linux (x64 AppImage). It runs on a Mac and downloads no Electron: it reuses the packaged Electron 45 shells of Scaredy Bat (`../ScaredyBat/dist`, or the paths in `CF_DONOR_MAC`, `CF_DONOR_WIN`, `CF_DONOR_LINUX`) and swaps the game in, with its own name and icon.
+
+```bash
+cd game && npm install && npm run build
+cd ../desktop && npm install && npm run build
+```
+
+It needs `zip` and squashfs (`brew install squashfs`). The apps land in `release/` (not in git): `ClawFriends-mac-universal.zip`, `ClawFriends-win-x64.zip` and `ClawFriends-linux-x86_64.AppImage`. The Mac app is signed ad hoc, not notarized.
+
+A hidden, muted self-test of the Mac app (it keeps its own save, never yours): `CF_SMOKE=1` checks that the game starts, `CF_SMOKE=play` also walks Kyoko to a machine and plays one round.
+
+```bash
+CF_SMOKE=play "Claw Friends.app/Contents/MacOS/Claw Friends"
+```
+
 ## What's inside
 
 - **game/** — the game: arcade room, claw physics, plushies, Kyoko and the visitors, progression, UI and synthesized music
+- **desktop/** — the macOS, Windows and Linux apps: Electron shell, build script, icons
 - **blender/** — the pipeline that turns Kyoko's drawing into `game/assets/kyoko.glb`, plus her face expressions
 - **refs/** — art direction and Kyoko's character options
 - **mockup/, mockup3d/** — the first 2D and 3D mockups
