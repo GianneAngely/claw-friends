@@ -620,7 +620,7 @@ async function main() {
       ui.showCashier({ claimed, broke, items: save.cart.length, ...plan }, () => {
         const n = broke ? 3 : 5;
         save.ticketDay = store.today(); save.coins += n; persist(); ui.setCoins(save.coins);
-        ui.toast(`+${n} coins! Have fun`); audio.sfx.coin();
+        audio.sfx.coin();   // (the cashier card says how many)
       }, checkout);
     } else if (near.kind === "swap") {
       swapNpc.setFace("happy", 1.5);
