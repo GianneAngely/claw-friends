@@ -19,6 +19,9 @@ export function init() {
   addEventListener("keydown", e => {
     if (e.repeat) return;
     keys.add(e.code);
+    // (a card open: Space / Enter press its button, like Esc does, instead of grabbing behind it)
+    const card = !$("modal").classList.contains("hide") && $("card").querySelector(".ok");
+    if (card && (e.code === "Space" || e.code === "Enter")) { card.click(); e.preventDefault(); return; }
     if (e.code === "Space" || e.code === "Enter" || e.code === "KeyE") { input.grab = true; input.action = true; e.preventDefault(); }
     // Q / P do what Esc does: in full screen the browser keeps Esc for leaving full screen
     if (e.code === "Escape" || e.code === "KeyQ" || e.code === "KeyP") {   // (a card open: closes it, like its button)
@@ -361,7 +364,9 @@ export function showCashier(info, onDaily, onCheckout) {
     <div class="cashrow"><div><b>Check out your cart</b><p>${info.items ? `${info.fresh} new for your shelf · ${info.dupes} extra = +${info.dupes} coin${info.dupes === 1 ? "" : "s"}${info.bigs ? ` · ${info.bigs} big` : ""}` : "Your cart is empty"}</p></div><button class="act" id="c-out" ${info.items ? "" : "disabled"}>Check out</button></div>
     <button class="ok">Close</button>`;
   openCard(html, true);
-  $("c-daily").addEventListener("click", () => { $("modal").classList.add("hide"); onDaily(); });
+  $("c-daily").addEventListener("click", e => {   // (the card stays open, so checking out is still one tap away)
+    e.currentTarget.disabled = true; e.currentTarget.closest(".cashrow").querySelector("p").textContent = `${e.currentTarget.textContent} coins! Have fun`; onDaily();
+  });
   $("c-out").addEventListener("click", () => { $("modal").classList.add("hide"); onCheckout(); });
 }
 // the controls list (the keys button): for anyone who forgot the tutorial
