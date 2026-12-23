@@ -174,6 +174,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .tut p { margin: 4px 0 8px; font-size: 14px; font-weight: 500; line-height: 1.45; }
 .tut-foot { display: flex; justify-content: space-between; align-items: center; }
 .tut-foot button { border: none; background: none; padding: 2px 0; font-size: 12px; font-weight: 600; opacity: .55; }
+.tut-foot button, .seg button { position: relative; }
+.tut-foot button::after { content: ''; position: absolute; inset: -14px -16px; }   /* (a finger needs more room than the small letters show) */
+.seg button::after { content: ''; position: absolute; inset: -9px -4px; }
 .tut-foot .tut-ok { opacity: 1; padding: 4px 14px; border-radius: 999px; border: 2.5px solid var(--ink); background: var(--mint); font-size: 14px; }
 .tut.pop { animation: tutpop .35s ease-out; }
 @keyframes tutpop { from { transform: scale(.94); opacity: 0; } to { transform: none; opacity: 1; } }
